@@ -1,0 +1,34 @@
+{
+  "use_case_id": "UC04",
+  "title": "Agricultural Crop Stress and Yield Risk",
+  "organization": "Fictional Agricultural Services Monitoring Network",
+  "decision_horizon_days": 7,
+  "delivered_records": 500000,
+  "eligible_decision_view_target": 420000,
+  "field_review_capacity_pct": 0.15,
+  "field_review_capacity_records": 63000,
+  "cost_assumptions": {
+    "missed_stress_event_fn": 60,
+    "unnecessary_visit_additional_fp": 4,
+    "base_inspection_visit_cost": 1,
+    "total_fp_cost": 5,
+    "total_tp_cost": 1,
+    "total_tn_cost": 0
+  },
+  "farms": {
+    "G01": "North Valley Agronomy Block",
+    "G02": "East Ridge Irrigated Sector",
+    "G03": "Riverbend Loam Station",
+    "G04": "Central Plains Telemetry Hub",
+    "G05": "South Terrace Monitoring Unit",
+    "G06": "West Basin Dryland Cluster",
+    "G07": "Highland Meadow Plots",
+    "G08": "Delta Alluvial Zone"
+  },
+  "crops": ["maize", "wheat", "soybean"],
+  "governance": {
+    "repeated_deliveries_rule": "Repeated deliveries of the same record_id are duplicates or conflicting updates, never independent observations.",
+    "zero_leakage_rule": "Future 7-day stress outcomes and yield-loss percentages are strictly unavailable at decision time t.",
+    "epistemic_honesty_rule": "Simulated data supports decision-support assessment only; never issue crop disease diagnoses or agronomic treatment prescriptions."
+  }
+}

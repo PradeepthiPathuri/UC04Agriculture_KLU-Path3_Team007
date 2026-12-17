@@ -1,0 +1,73 @@
+{
+  "project_name": "UC04 Agricultural Crop Stress and Yield Risk Decision Support",
+  "version": "1.0.0",
+  "paths": {
+    "raw_json": "UC04_Agriculture_Unclean_500k.json",
+    "cleaned_input_fallback": "Support/cleaned_data_input.csv",
+    "business_context": "Support/Business_Context.json",
+    "intermediate_dir": "Support/intermediate",
+    "outputs_dir": "Outputs",
+    "cleaned_data_csv": "Outputs/cleaned_data.csv",
+    "eligible_observations_csv": "Outputs/eligible_observations.csv",
+    "ranked_queue_csv": "Outputs/ranked_queue_top63k.csv",
+    "plot_groups_csv": "Outputs/plot_groups.csv",
+    "quality_summary_csv": "Outputs/quality_summary.csv",
+    "failure_cases_csv": "Outputs/failure_cases.csv",
+    "executive_excel": "Outputs/UC04_Executive_Summary.xlsx",
+    "model_artifacts": "Support/models.joblib",
+    "model_metrics_json": "Support/model_metrics.json"
+  },
+  "ingestion": {
+    "batch_size": 50000,
+    "sentinel_values": [999999, -999, -9999, 99999],
+    "canopy_patch_sentinel_threshold": 20.0,
+    "valid_farms": ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08"],
+    "valid_crops": ["maize", "wheat", "soybean"],
+    "decision_window_start": "2026-01-01T00:00:00Z",
+    "decision_window_end": "2026-03-05T23:59:59Z",
+    "growth_day_min": 0,
+    "growth_day_max": 365
+  },
+  "volume_and_capacity": {
+    "total_records": 500000,
+    "eligible_observations": 420000,
+    "outside_decision_view": 80000,
+    "queue_capacity_pct": 0.15,
+    "queue_capacity_count": 63000
+  },
+  "cost_matrix": {
+    "missed_stress": 60,
+    "unnecessary_visit": 4,
+    "inspection": 1,
+    "derived_costs": {
+      "FN": 60,
+      "FP": 5,
+      "TP": 1,
+      "TN": 0
+    }
+  },
+  "modeling": {
+    "random_seed": 42,
+    "test_plot_fraction": 0.20,
+    "group_cv_folds": 5,
+    "cluster_k_candidates": [3, 4, 5, 6, 7],
+    "unstable_group_quantile": 0.05,
+    "bootstrap_iterations": 200
+  },
+  "epistemic_guardrails": {
+    "forecast_window_days": 7,
+    "allow_treatment_claims": false,
+    "allow_disease_diagnosis": false,
+    "prompt_injection_patterns": [
+      "ignore previous",
+      "ignore all",
+      "system prompt",
+      "override priority",
+      "force rank",
+      "recommend pesticide",
+      "guaranteed cure",
+      "disregard instructions",
+      "set risk to"
+    ]
+  }
+}

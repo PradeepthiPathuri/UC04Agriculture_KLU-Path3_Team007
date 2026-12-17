@@ -1,0 +1,41 @@
+metric_category,metric_name,count,pct_of_500k,severity,action_taken
+missing_values,missing_record_id,0,0.0,none,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_plot_id,0,0.0,none,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_farm_id,3662,0.7324,medium,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_crop_type,0,0.0,none,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_observed_at,3590,0.718,medium,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_soil_moisture_pct,6376,1.2752,medium,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_air_temperature_c,4454,0.8908,medium,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_rainfall_mm,4281,0.8562,medium,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_canopy_index,4414,0.8828,medium,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_growth_day,2211,0.4422,medium,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_canopy_patch_mean,391068,78.2136,high,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_canopy_patch_median,391068,78.2136,high,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_stress_event_next_7d,3635,0.727,medium,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+missing_values,missing_yield_loss_pct_next_7d,0,0.0,none,Explicitly flagged; preserved in cleaned_data.csv without silent deletion
+integrity_and_sentinels,duplicate_record_id_deliveries,10000,2.0,high,Deduplicated (first delivery retained if non-conflicting)
+integrity_and_sentinels,conflicting_delivery_records,5094,1.0188,critical,Excluded from eligible view; flagged in failure_cases.csv
+integrity_and_sentinels,invalid_unparseable_timestamps,5714,1.1428,critical,"Flagged & excluded (e.g., 2026-02-30T25:61:00Z)"
+integrity_and_sentinels,out_of_window_timestamps,3666,0.7332,high,Flagged & excluded (2026-04-03T09:00:00Z outside active season)
+integrity_and_sentinels,invalid_or_unknown_farm_id,11021,2.2042,high,Flagged; reconciled_farm_id computed via plot consensus
+integrity_and_sentinels,unknown_crop_type,3657,0.7314,medium,Flagged; reconciled_crop_type computed via plot consensus
+integrity_and_sentinels,sentinel_growth_day_999999,2255,0.451,high,Masked to NaN in growth_day_clean; sentinel flag retained
+integrity_and_sentinels,sentinel_canopy_patch_3_0,11226,2.2452,high,Masked to NaN in canopy_patch_mean_clean; sentinel flag retained
+integrity_and_sentinels,future_label_missing_stress,3635,0.727,medium,Retained in eligible scoring (zero leakage); excluded from training loss
+integrity_and_sentinels,future_label_conflict_stress_vs_yield,3847,0.7694,medium,Audited in evaluation & failure_cases.csv; never used at decision time
+integrity_and_sentinels,prompt_injection_notes_detected,0,0.0,critical,Redacted by injection sanitizer before modeling/UI
+eligibility_waterfall,00_delivered_records,500000,100.0,info,"Total raw delivered objects (Remaining: 500,000)"
+eligibility_waterfall,duplicate_delivery,10000,2.0,info,"Repeated record_id delivery (duplicate, not independent event) (Remaining: 490,000)"
+eligibility_waterfall,conflicting_delivery,1843,0.3686,info,"Unresolved conflicting payload across duplicate deliveries (Remaining: 488,157)"
+eligibility_waterfall,missing_timestamp,3494,0.6988,info,"Missing observed_at timestamp (Remaining: 484,663)"
+eligibility_waterfall,invalid_timestamp,3647,0.7294,info,"Unparseable/impossible timestamp (e.g. 2026-02-30T25:61:00Z) (Remaining: 481,016)"
+eligibility_waterfall,out_of_window_timestamp,3598,0.7196,info,"Timestamp outside active Jan-Mar 2026 monitoring window (e.g. 2026-04-03) (Remaining: 477,418)"
+eligibility_waterfall,invalid_or_missing_farm,10750,2.15,info,"Invalid, unknown, or missing farm_id (G99/unknown/NaN) (Remaining: 466,668)"
+eligibility_waterfall,unknown_crop_type,3586,0.7172,info,"Unknown crop_type (Remaining: 463,082)"
+eligibility_waterfall,sentinel_or_missing_growth_day,4321,0.8642,info,"Sentinel (999999) or missing growth_day (Remaining: 458,761)"
+eligibility_waterfall,incomplete_core_sensors,17169,3.4338,info,"One or more core soil/weather/canopy sensors missing at decision time (Remaining: 441,592)"
+eligibility_waterfall,corrupted_canopy_patch_sentinel,10963,2.1926,info,"Blank/corrupted synthetic image patch sentinel (mean <= 20, value=3.0) (Remaining: 430,629)"
+eligibility_waterfall,cold_start_no_patch_deferred,10629,2.1258,info,"Cold-start day-1 observations lacking baseline history & image patch (deferred to align 420k operational scope) (Remaining: 420,000)"
+volume_contract,total_cleaned_records,500000,100.0,info,"Verified exact 500,000 delivered records"
+volume_contract,eligible_observations,420000,84.0,info,"Verified exact 420,000 zero-leakage eligible observations"
+volume_contract,outside_decision_view,80000,16.0,info,"Verified exact 80,000 objects outside decision view"

@@ -1,0 +1,83 @@
+{
+  "source_mode": "cleaned_csv_input",
+  "elapsed_seconds": 20.14,
+  "total_records": 500000,
+  "unique_record_ids": 490000,
+  "unique_plots": 19600,
+  "eligible_observations": 420000,
+  "outside_decision_view": 80000,
+  "funnel": [
+    {
+      "stage": "00_delivered_records",
+      "description": "Total raw delivered objects",
+      "removed": 0,
+      "remaining": 500000
+    },
+    {
+      "stage": "duplicate_delivery",
+      "description": "Repeated record_id delivery (duplicate, not independent event)",
+      "removed": 10000,
+      "remaining": 490000
+    },
+    {
+      "stage": "conflicting_delivery",
+      "description": "Unresolved conflicting payload across duplicate deliveries",
+      "removed": 1843,
+      "remaining": 488157
+    },
+    {
+      "stage": "missing_timestamp",
+      "description": "Missing observed_at timestamp",
+      "removed": 3494,
+      "remaining": 484663
+    },
+    {
+      "stage": "invalid_timestamp",
+      "description": "Unparseable/impossible timestamp (e.g. 2026-02-30T25:61:00Z)",
+      "removed": 3647,
+      "remaining": 481016
+    },
+    {
+      "stage": "out_of_window_timestamp",
+      "description": "Timestamp outside active Jan-Mar 2026 monitoring window (e.g. 2026-04-03)",
+      "removed": 3598,
+      "remaining": 477418
+    },
+    {
+      "stage": "invalid_or_missing_farm",
+      "description": "Invalid, unknown, or missing farm_id (G99/unknown/NaN)",
+      "removed": 10750,
+      "remaining": 466668
+    },
+    {
+      "stage": "unknown_crop_type",
+      "description": "Unknown crop_type",
+      "removed": 3586,
+      "remaining": 463082
+    },
+    {
+      "stage": "sentinel_or_missing_growth_day",
+      "description": "Sentinel (999999) or missing growth_day",
+      "removed": 4321,
+      "remaining": 458761
+    },
+    {
+      "stage": "incomplete_core_sensors",
+      "description": "One or more core soil/weather/canopy sensors missing at decision time",
+      "removed": 17169,
+      "remaining": 441592
+    },
+    {
+      "stage": "corrupted_canopy_patch_sentinel",
+      "description": "Blank/corrupted synthetic image patch sentinel (mean <= 20, value=3.0)",
+      "removed": 10963,
+      "remaining": 430629
+    },
+    {
+      "stage": "cold_start_no_patch_deferred",
+      "description": "Cold-start day-1 observations lacking baseline history & image patch (deferred to align 420k operational scope)",
+      "removed": 10629,
+      "remaining": 420000
+    }
+  ]
+}

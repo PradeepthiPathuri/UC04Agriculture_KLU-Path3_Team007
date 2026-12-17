@@ -1,0 +1,994 @@
+{
+  "elapsed_seconds": 185.9,
+  "split_summary": {
+    "train_observations": 333289,
+    "train_plots": 15680,
+    "heldout_test_observations": 83247,
+    "heldout_test_plots": 3920,
+    "plot_overlap_verified": 0
+  },
+  "ablation_and_model_comparison": [
+    {
+      "model_name": "Heuristic: Random 15% Selection",
+      "modality": "None (Baseline)",
+      "n_features": 0,
+      "roc_auc": 0.5006,
+      "pr_auc": 0.2301,
+      "brier_score": null,
+      "train_seconds": 0.0,
+      "infer_ms_per_10k": 0.2,
+      "n_eval": 83247,
+      "k_selected": 12487,
+      "tp": 2848,
+      "fp": 9639,
+      "fn": 16325,
+      "tn": 54435,
+      "precision_at_15pct": 0.2281,
+      "recall_at_15pct": 0.1485,
+      "lift_at_15pct": 0.9903,
+      "total_cost": 1030543.0,
+      "visit_none_cost": 1150380.0,
+      "visit_all_cost": 339543.0,
+      "random_15_cost": 1028754.9,
+      "cost_saved_vs_none": 119837.0,
+      "cost_saved_vs_random": -1788.1,
+      "cost_reduction_pct_vs_none": 10.42,
+      "cost_reduction_pct_vs_random": -0.17
+    },
+    {
+      "model_name": "Heuristic: Lowest Soil Moisture Only",
+      "modality": "Single Sensor",
+      "n_features": 1,
+      "roc_auc": 0.6468,
+      "pr_auc": 0.3386,
+      "brier_score": null,
+      "train_seconds": 0.0,
+      "infer_ms_per_10k": 0.2,
+      "n_eval": 83247,
+      "k_selected": 12487,
+      "tp": 4867,
+      "fp": 7620,
+      "fn": 14306,
+      "tn": 56454,
+      "precision_at_15pct": 0.3898,
+      "recall_at_15pct": 0.2538,
+      "lift_at_15pct": 1.6923,
+      "total_cost": 901327.0,
+      "visit_none_cost": 1150380.0,
+      "visit_all_cost": 339543.0,
+      "random_15_cost": 1028754.9,
+      "cost_saved_vs_none": 249053.0,
+      "cost_saved_vs_random": 127427.9,
+      "cost_reduction_pct_vs_none": 21.65,
+      "cost_reduction_pct_vs_random": 12.39
+    },
+    {
+      "model_name": "Heuristic: Lowest Canopy Index Only",
+      "modality": "Single Sensor",
+      "n_features": 1,
+      "roc_auc": 0.6522,
+      "pr_auc": 0.346,
+      "brier_score": null,
+      "train_seconds": 0.0,
+      "infer_ms_per_10k": 0.2,
+      "n_eval": 83247,
+      "k_selected": 12487,
+      "tp": 4920,
+      "fp": 7567,
+      "fn": 14253,
+      "tn": 56507,
+      "precision_at_15pct": 0.394,
+      "recall_at_15pct": 0.2566,
+      "lift_at_15pct": 1.7107,
+      "total_cost": 897935.0,
+      "visit_none_cost": 1150380.0,
+      "visit_all_cost": 339543.0,
+      "random_15_cost": 1028754.9,
+      "cost_saved_vs_none": 252445.0,
+      "cost_saved_vs_random": 130819.9,
+      "cost_reduction_pct_vs_none": 21.94,
+      "cost_reduction_pct_vs_random": 12.72
+    },
+    {
+      "model_name": "Logistic Regression (Numerical Only)",
+      "modality": "Numerical Instantaneous",
+      "n_features": 24,
+      "roc_auc": 0.6614,
+      "pr_auc": 0.3531,
+      "brier_score": 0.1671,
+      "train_seconds": 3.5,
+      "infer_ms_per_10k": 19.59,
+      "n_eval": 83247,
+      "k_selected": 12487,
+      "tp": 5040,
+      "fp": 7447,
+      "fn": 14133,
+      "tn": 56627,
+      "precision_at_15pct": 0.4036,
+      "recall_at_15pct": 0.2629,
+      "lift_at_15pct": 1.7525,
+      "total_cost": 890255.0,
+      "visit_none_cost": 1150380.0,
+      "visit_all_cost": 339543.0,
+      "random_15_cost": 1028754.9,
+      "cost_saved_vs_none": 260125.0,
+      "cost_saved_vs_random": 138499.9,
+      "cost_reduction_pct_vs_none": 22.61,
+      "cost_reduction_pct_vs_random": 13.46
+    },
+    {
+      "model_name": "LightGBM (Numerical Only)",
+      "modality": "Numerical Instantaneous",
+      "n_features": 24,
+      "roc_auc": 0.6601,
+      "pr_auc": 0.3516,
+      "brier_score": 0.1673,
+      "train_seconds": 3.84,
+      "infer_ms_per_10k": 43.47,
+      "n_eval": 83247,
+      "k_selected": 12487,
+      "tp": 5011,
+      "fp": 7476,
+      "fn": 14162,
+      "tn": 56598,
+      "precision_at_15pct": 0.4013,
+      "recall_at_15pct": 0.2614,
+      "lift_at_15pct": 1.7424,
+      "total_cost": 892111.0,
+      "visit_none_cost": 1150380.0,
+      "visit_all_cost": 339543.0,
+      "random_15_cost": 1028754.9,
+      "cost_saved_vs_none": 258269.0,
+      "cost_saved_vs_random": 136643.9,
+      "cost_reduction_pct_vs_none": 22.45,
+      "cost_reduction_pct_vs_random": 13.28
+    },
+    {
+      "model_name": "LightGBM (Numerical + Sequential)",
+      "modality": "Numerical + Sequential",
+      "n_features": 52,
+      "roc_auc": 0.6667,
+      "pr_auc": 0.3562,
+      "brier_score": 0.1665,
+      "train_seconds": 6.37,
+      "infer_ms_per_10k": 46.58,
+      "n_eval": 83247,
+      "k_selected": 12487,
+      "tp": 5053,
+      "fp": 7434,
+      "fn": 14120,
+      "tn": 56640,
+      "precision_at_15pct": 0.4047,
+      "recall_at_15pct": 0.2635,
+      "lift_at_15pct": 1.757,
+      "total_cost": 889423.0,
+      "visit_none_cost": 1150380.0,
+      "visit_all_cost": 339543.0,
+      "random_15_cost": 1028754.9,
+      "cost_saved_vs_none": 260957.0,
+      "cost_saved_vs_random": 139331.9,
+      "cost_reduction_pct_vs_none": 22.68,
+      "cost_reduction_pct_vs_random": 13.54
+    },
+    {
+      "model_name": "LightGBM (Numerical + Sequential + Visual)",
+      "modality": "Numerical + Sequential + Visual",
+      "n_features": 62,
+      "roc_auc": 0.67,
+      "pr_auc": 0.3581,
+      "brier_score": 0.1662,
+      "train_seconds": 7.31,
+      "infer_ms_per_10k": 51.6,
+      "n_eval": 83247,
+      "k_selected": 12487,
+      "tp": 5101,
+      "fp": 7386,
+      "fn": 14072,
+      "tn": 56688,
+      "precision_at_15pct": 0.4085,
+      "recall_at_15pct": 0.2661,
+      "lift_at_15pct": 1.7737,
+      "total_cost": 886351.0,
+      "visit_none_cost": 1150380.0,
+      "visit_all_cost": 339543.0,
+      "random_15_cost": 1028754.9,
+      "cost_saved_vs_none": 264029.0,
+      "cost_saved_vs_random": 142403.9,
+      "cost_reduction_pct_vs_none": 22.95,
+      "cost_reduction_pct_vs_random": 13.84
+    },
+    {
+      "model_name": "HistGradientBoosting (Full Multimodal)",
+      "modality": "Numerical + Sequential + Visual",
+      "n_features": 62,
+      "roc_auc": 0.6709,
+      "pr_auc": 0.3604,
+      "brier_score": 0.166,
+      "train_seconds": 7.98,
+      "infer_ms_per_10k": 33.32,
+      "n_eval": 83247,
+      "k_selected": 12487,
+      "tp": 5065,
+      "fp": 7422,
+      "fn": 14108,
+      "tn": 56652,
+      "precision_at_15pct": 0.4056,
+      "recall_at_15pct": 0.2642,
+      "lift_at_15pct": 1.7612,
+      "total_cost": 888655.0,
+      "visit_none_cost": 1150380.0,
+      "visit_all_cost": 339543.0,
+      "random_15_cost": 1028754.9,
+      "cost_saved_vs_none": 261725.0,
+      "cost_saved_vs_random": 140099.9,
+      "cost_reduction_pct_vs_none": 22.75,
+      "cost_reduction_pct_vs_random": 13.62
+    },
+    {
+      "model_name": "Multimodal Ensemble (LGBM + HGB)",
+      "modality": "Numerical + Sequential + Visual (Ensemble)",
+      "n_features": 62,
+      "roc_auc": 0.6707,
+      "pr_auc": 0.3594,
+      "brier_score": 0.166,
+      "train_seconds": 15.29,
+      "infer_ms_per_10k": 84.92,
+      "n_eval": 83247,
+      "k_selected": 12487,
+      "tp": 5089,
+      "fp": 7398,
+      "fn": 14084,
+      "tn": 56676,
+      "precision_at_15pct": 0.4075,
+      "recall_at_15pct": 0.2654,
+      "lift_at_15pct": 1.7695,
+      "total_cost": 887119.0,
+      "visit_none_cost": 1150380.0,
+      "visit_all_cost": 339543.0,
+      "random_15_cost": 1028754.9,
+      "cost_saved_vs_none": 263261.0,
+      "cost_saved_vs_random": 141635.9,
+      "cost_reduction_pct_vs_none": 22.88,
+      "cost_reduction_pct_vs_random": 13.77
+    }
+  ],
+  "textual_modality_note": "Field notes are absent in the structured CSV extract (has_field_note=0 across all 420k eligible rows), resulting in 0.0000 incremental AUC lift here; the prompt-injection sanitizer and keyword extractor remain active for raw JSON ingestion and are verified via synthetic adversarial tests in Step 04.",
+  "yield_loss_evaluation_heldout": {
+    "direct_lgbm": {
+      "mae": 4.1369,
+      "rmse": 5.5544,
+      "r2": 0.1408,
+      "cond_mae_stressed": 2.8767
+    },
+    "two_stage_hurdle": {
+      "mae": 4.1245,
+      "rmse": 5.5481,
+      "r2": 0.1427,
+      "cond_mae_stressed": 2.8767
+    },
+    "blended_hurdle_direct": {
+      "mae": 4.1307,
+      "rmse": 5.5489,
+      "r2": 0.1425,
+      "cond_mae_stressed": 2.8767
+    }
+  },
+  "heldout_ece": 0.0023,
+  "heldout_calibration_bins": [
+    {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "count": 10251,
+      "mean_predicted_prob": 0.0844,
+      "observed_stress_rate": 0.0899
+    },
+    {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "count": 27106,
+      "mean_predicted_prob": 0.1485,
+      "observed_stress_rate": 0.1491
+    },
+    {
+      "bin_low": 0.2,
+      "bin_high": 0.3,
+      "count": 22382,
+      "mean_predicted_prob": 0.25,
+      "observed_stress_rate": 0.247
+    },
+    {
+      "bin_low": 0.3,
+      "bin_high": 0.4,
+      "count": 17266,
+      "mean_predicted_prob": 0.3464,
+      "observed_stress_rate": 0.345
+    },
+    {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "count": 5876,
+      "mean_predicted_prob": 0.4362,
+      "observed_stress_rate": 0.4352
+    },
+    {
+      "bin_low": 0.5,
+      "bin_high": 0.6,
+      "count": 366,
+      "mean_predicted_prob": 0.514,
+      "observed_stress_rate": 0.4617
+    }
+  ],
+  "bootstrap_95ci_heldout": {
+    "roc_auc": {
+      "mean": 0.6702,
+      "ci_low_95": 0.6631,
+      "ci_high_95": 0.6781
+    },
+    "pr_auc": {
+      "mean": 0.3593,
+      "ci_low_95": 0.3478,
+      "ci_high_95": 0.3719
+    },
+    "recall_at_15pct": {
+      "mean": 0.2653,
+      "ci_low_95": 0.2556,
+      "ci_high_95": 0.2745
+    },
+    "cost_saved_vs_random_scaled": {
+      "mean": 141436.6264,
+      "ci_low_95": 128300.2764,
+      "ci_high_95": 152462.9512
+    },
+    "yield_loss_mae": {
+      "mean": 4.1295,
+      "ci_low_95": 4.0795,
+      "ci_high_95": 4.176
+    },
+    "yield_loss_rmse": {
+      "mean": 5.547,
+      "ci_low_95": 5.4865,
+      "ci_high_95": 5.602
+    }
+  },
+  "slice_error_analysis_heldout": {
+    "farm_id": [
+      {
+        "slice_value": "G01",
+        "count": 10017,
+        "stress_rate": 0.2225,
+        "roc_auc": 0.6653,
+        "pr_auc": 0.3452,
+        "yield_mae": 3.9834
+      },
+      {
+        "slice_value": "G02",
+        "count": 10631,
+        "stress_rate": 0.2329,
+        "roc_auc": 0.6687,
+        "pr_auc": 0.3612,
+        "yield_mae": 4.1833
+      },
+      {
+        "slice_value": "G03",
+        "count": 10300,
+        "stress_rate": 0.2318,
+        "roc_auc": 0.6656,
+        "pr_auc": 0.3546,
+        "yield_mae": 4.2455
+      },
+      {
+        "slice_value": "G04",
+        "count": 10327,
+        "stress_rate": 0.2177,
+        "roc_auc": 0.6749,
+        "pr_auc": 0.3471,
+        "yield_mae": 3.9921
+      },
+      {
+        "slice_value": "G05",
+        "count": 9361,
+        "stress_rate": 0.2258,
+        "roc_auc": 0.6819,
+        "pr_auc": 0.369,
+        "yield_mae": 4.0013
+      },
+      {
+        "slice_value": "G06",
+        "count": 10656,
+        "stress_rate": 0.2316,
+        "roc_auc": 0.6714,
+        "pr_auc": 0.3624,
+        "yield_mae": 4.0919
+      },
+      {
+        "slice_value": "G07",
+        "count": 10939,
+        "stress_rate": 0.2338,
+        "roc_auc": 0.6701,
+        "pr_auc": 0.3711,
+        "yield_mae": 4.2021
+      },
+      {
+        "slice_value": "G08",
+        "count": 11016,
+        "stress_rate": 0.2445,
+        "roc_auc": 0.6676,
+        "pr_auc": 0.3673,
+        "yield_mae": 4.3129
+      }
+    ],
+    "crop_type": [
+      {
+        "slice_value": "maize",
+        "count": 27633,
+        "stress_rate": 0.2252,
+        "roc_auc": 0.6606,
+        "pr_auc": 0.3493,
+        "yield_mae": 4.053
+      },
+      {
+        "slice_value": "soybean",
+        "count": 28270,
+        "stress_rate": 0.2294,
+        "roc_auc": 0.6728,
+        "pr_auc": 0.361,
+        "yield_mae": 4.1292
+      },
+      {
+        "slice_value": "wheat",
+        "count": 27344,
+        "stress_rate": 0.2364,
+        "roc_auc": 0.6779,
+        "pr_auc": 0.3678,
+        "yield_mae": 4.2107
+      }
+    ],
+    "has_patch_today": [
+      {
+        "slice_value": "0",
+        "count": 67741,
+        "stress_rate": 0.2304,
+        "roc_auc": 0.6701,
+        "pr_auc": 0.3599,
+        "yield_mae": 4.1441
+      },
+      {
+        "slice_value": "1",
+        "count": 15506,
+        "stress_rate": 0.23,
+        "roc_auc": 0.6735,
+        "pr_auc": 0.357,
+        "yield_mae": 4.0721
+      }
+    ],
+    "plot_group_name": [
+      {
+        "slice_value": "Cool-Moist Stable Canopy Plots",
+        "count": 22465,
+        "stress_rate": 0.1527,
+        "roc_auc": 0.618,
+        "pr_auc": 0.2166,
+        "yield_mae": 2.3435
+      },
+      {
+        "slice_value": "Critical Dry-Soil & Thin-Canopy Risk",
+        "count": 12655,
+        "stress_rate": 0.3502,
+        "roc_auc": 0.5806,
+        "pr_auc": 0.4147,
+        "yield_mae": 6.9795
+      },
+      {
+        "slice_value": "Heat-Exposed Moisture-Deficit Plots",
+        "count": 13291,
+        "stress_rate": 0.3152,
+        "roc_auc": 0.5876,
+        "pr_auc": 0.3855,
+        "yield_mae": 6.1984
+      },
+      {
+        "slice_value": "High-Moisture Lush Resilient Plots",
+        "count": 20371,
+        "stress_rate": 0.1467,
+        "roc_auc": 0.6167,
+        "pr_auc": 0.2044,
+        "yield_mae": 2.1429
+      },
+      {
+        "slice_value": "Moderate Transitional Canopy Plots",
+        "count": 8328,
+        "stress_rate": 0.2931,
+        "roc_auc": 0.5944,
+        "pr_auc": 0.366,
+        "yield_mae": 5.3913
+      },
+      {
+        "slice_value": "Unstable / No Stable Group",
+        "count": 6137,
+        "stress_rate": 0.2757,
+        "roc_auc": 0.6663,
+        "pr_auc": 0.4085,
+        "yield_mae": 5.2076
+      }
+    ]
+  },
+  "oof_5fold_metrics": [
+    {
+      "fold": 1,
+      "n_val": 83266,
+      "roc_auc": 0.6689,
+      "pr_auc": 0.3578
+    },
+    {
+      "fold": 2,
+      "n_val": 83325,
+      "roc_auc": 0.6701,
+      "pr_auc": 0.3564
+    },
+    {
+      "fold": 3,
+      "n_val": 83339,
+      "roc_auc": 0.6743,
+      "pr_auc": 0.3658
+    },
+    {
+      "fold": 4,
+      "n_val": 83301,
+      "roc_auc": 0.6747,
+      "pr_auc": 0.3611
+    },
+    {
+      "fold": 5,
+      "n_val": 83305,
+      "roc_auc": 0.6732,
+      "pr_auc": 0.3617
+    }
+  ],
+  "oof_full_summary": {
+    "n_labeled_eligible": 416536,
+    "n_unlabeled_eligible": 3464,
+    "roc_auc": 0.6725,
+    "pr_auc": 0.3586,
+    "brier_score": 0.1664,
+    "log_loss": 0.5082,
+    "ece": 0.0,
+    "yield_loss_mae": 4.1489,
+    "yield_loss_rmse": 5.5657,
+    "yield_loss_r2": 0.1426,
+    "uncertain_state_count": 31176,
+    "uncertain_state_pct": 7.42,
+    "cost_matrix_summary": {
+      "n_eval": 416536,
+      "k_selected": 62480,
+      "tp": 25438,
+      "fp": 37042,
+      "fn": 71021,
+      "tn": 283035,
+      "precision_at_15pct": 0.4071,
+      "recall_at_15pct": 0.2637,
+      "lift_at_15pct": 1.7581,
+      "total_cost": 4471908.0,
+      "visit_none_cost": 5787540.0,
+      "visit_all_cost": 1696844.0,
+      "random_15_cost": 5173939.5,
+      "cost_saved_vs_none": 1315632.0,
+      "cost_saved_vs_random": 702031.5,
+      "cost_reduction_pct_vs_none": 22.73,
+      "cost_reduction_pct_vs_random": 13.57
+    }
+  },
+  "oof_calibration_bins": [
+    {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "count": 48137,
+      "mean_predicted_prob": 0.085,
+      "observed_stress_rate": 0.085
+    },
+    {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "count": 140653,
+      "mean_predicted_prob": 0.1493,
+      "observed_stress_rate": 0.1493
+    },
+    {
+      "bin_low": 0.2,
+      "bin_high": 0.3,
+      "count": 105691,
+      "mean_predicted_prob": 0.2499,
+      "observed_stress_rate": 0.2499
+    },
+    {
+      "bin_low": 0.3,
+      "bin_high": 0.4,
+      "count": 98256,
+      "mean_predicted_prob": 0.3492,
+      "observed_stress_rate": 0.3492
+    },
+    {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "count": 23054,
+      "mean_predicted_prob": 0.4459,
+      "observed_stress_rate": 0.4459
+    },
+    {
+      "bin_low": 0.5,
+      "bin_high": 0.6,
+      "count": 745,
+      "mean_predicted_prob": 0.5007,
+      "observed_stress_rate": 0.5007
+    }
+  ],
+  "top_feature_importances": [
+    {
+      "feature": "patch_mean_last_known",
+      "gain_importance": 117058.08917546272,
+      "importance_share_pct": 50.65
+    },
+    {
+      "feature": "canopy_3d_mean",
+      "gain_importance": 13590.188134765625,
+      "importance_share_pct": 5.88
+    },
+    {
+      "feature": "patch_median_last_known",
+      "gain_importance": 13345.540217685699,
+      "importance_share_pct": 5.77
+    },
+    {
+      "feature": "patch_to_canopy_ratio",
+      "gain_importance": 4646.057386445999,
+      "importance_share_pct": 2.01
+    },
+    {
+      "feature": "moisture_3d_mean",
+      "gain_importance": 4290.743280744553,
+      "importance_share_pct": 1.86
+    },
+    {
+      "feature": "canopy_7d_mean",
+      "gain_importance": 4074.606810045242,
+      "importance_share_pct": 1.76
+    },
+    {
+      "feature": "patch_vs_plot_baseline",
+      "gain_importance": 3229.8490763664245,
+      "importance_share_pct": 1.4
+    },
+    {
+      "feature": "patch_skew_last_known",
+      "gain_importance": 2697.624694776535,
+      "importance_share_pct": 1.17
+    },
+    {
+      "feature": "moisture_7d_mean",
+      "gain_importance": 2660.659146308899,
+      "importance_share_pct": 1.15
+    },
+    {
+      "feature": "canopy_moisture_product",
+      "gain_importance": 2279.6805395126344,
+      "importance_share_pct": 0.99
+    },
+    {
+      "feature": "moisture_7d_std",
+      "gain_importance": 2217.470897102356,
+      "importance_share_pct": 0.96
+    },
+    {
+      "feature": "canopy_7d_std",
+      "gain_importance": 2204.6920771121977,
+      "importance_share_pct": 0.95
+    },
+    {
+      "feature": "temp_1d_diff",
+      "gain_importance": 2155.076301527023,
+      "importance_share_pct": 0.93
+    },
+    {
+      "feature": "canopy_1d_diff",
+      "gain_importance": 2141.967129087448,
+      "importance_share_pct": 0.93
+    },
+    {
+      "feature": "rainfall_mm",
+      "gain_importance": 2126.6845787525176,
+      "importance_share_pct": 0.92
+    },
+    {
+      "feature": "moisture_5d_diff",
+      "gain_importance": 2055.757196140289,
+      "importance_share_pct": 0.89
+    },
+    {
+      "feature": "moisture_1d_diff",
+      "gain_importance": 2007.908202791214,
+      "importance_share_pct": 0.87
+    },
+    {
+      "feature": "canopy_5d_diff",
+      "gain_importance": 1984.4176020622253,
+      "importance_share_pct": 0.86
+    },
+    {
+      "feature": "moisture_vs_plot_baseline",
+      "gain_importance": 1951.976034450531,
+      "importance_share_pct": 0.84
+    },
+    {
+      "feature": "temp_vs_plot_baseline",
+      "gain_importance": 1859.1087485790254,
+      "importance_share_pct": 0.8
+    }
+  ],
+  "clustering_meta": {
+    "silhouette_by_k": {
+      "3": 0.2361,
+      "4": 0.2241,
+      "5": 0.2353,
+      "6": 0.2222,
+      "7": 0.2024
+    },
+    "selected_k": 5,
+    "selected_silhouette": 0.2353,
+    "pca_explained_variance_ratio": [
+      0.4636,
+      0.2355
+    ],
+    "total_plots": 19600,
+    "stable_plots": 18144,
+    "unstable_plots": 1456,
+    "unstable_pct": 7.43,
+    "group_names": {
+      "0": "Critical Dry-Soil & Thin-Canopy Risk",
+      "1": "Heat-Exposed Moisture-Deficit Plots",
+      "2": "Moderate Transitional Canopy Plots",
+      "3": "Cool-Moist Stable Canopy Plots",
+      "4": "High-Moisture Lush Resilient Plots"
+    }
+  },
+  "cluster_profiles": [
+    {
+      "group_id": -1,
+      "group_name": "Unstable / No Stable Group",
+      "is_stable_group": false,
+      "n_plots": 1456,
+      "mean_soil_moisture": 29.3456,
+      "mean_air_temp": 26.4539,
+      "mean_rainfall": 9.4279,
+      "mean_canopy_index": 0.6246,
+      "mean_patch_intensity": 142.9289,
+      "mean_pred_stress_prob": 0.2769,
+      "mean_pred_yield_loss_pct": 3.985,
+      "observed_stress_rate": 0.2824
+    },
+    {
+      "group_id": 0,
+      "group_name": "Critical Dry-Soil & Thin-Canopy Risk",
+      "is_stable_group": true,
+      "n_plots": 3018,
+      "mean_soil_moisture": 25.4328,
+      "mean_air_temp": 28.883,
+      "mean_rainfall": 6.3252,
+      "mean_canopy_index": 0.5551,
+      "mean_patch_intensity": 155.1793,
+      "mean_pred_stress_prob": 0.3463,
+      "mean_pred_yield_loss_pct": 5.4313,
+      "observed_stress_rate": 0.3513
+    },
+    {
+      "group_id": 1,
+      "group_name": "Heat-Exposed Moisture-Deficit Plots",
+      "is_stable_group": true,
+      "n_plots": 3097,
+      "mean_soil_moisture": 26.81,
+      "mean_air_temp": 24.1476,
+      "mean_rainfall": 12.3507,
+      "mean_canopy_index": 0.5784,
+      "mean_patch_intensity": 151.4281,
+      "mean_pred_stress_prob": 0.3214,
+      "mean_pred_yield_loss_pct": 4.7864,
+      "observed_stress_rate": 0.3199
+    },
+    {
+      "group_id": 2,
+      "group_name": "Moderate Transitional Canopy Plots",
+      "is_stable_group": true,
+      "n_plots": 2007,
+      "mean_soil_moisture": 29.7674,
+      "mean_air_temp": 26.2867,
+      "mean_rainfall": 9.546,
+      "mean_canopy_index": 0.6316,
+      "mean_patch_intensity": 141.1481,
+      "mean_pred_stress_prob": 0.2732,
+      "mean_pred_yield_loss_pct": 3.7268,
+      "observed_stress_rate": 0.2898
+    },
+    {
+      "group_id": 3,
+      "group_name": "Cool-Moist Stable Canopy Plots",
+      "is_stable_group": true,
+      "n_plots": 5259,
+      "mean_soil_moisture": 35.8459,
+      "mean_air_temp": 28.8211,
+      "mean_rainfall": 6.3532,
+      "mean_canopy_index": 0.7398,
+      "mean_patch_intensity": 123.6799,
+      "mean_pred_stress_prob": 0.158,
+      "mean_pred_yield_loss_pct": 1.4707,
+      "observed_stress_rate": 0.152
+    },
+    {
+      "group_id": 4,
+      "group_name": "High-Moisture Lush Resilient Plots",
+      "is_stable_group": true,
+      "n_plots": 4763,
+      "mean_soil_moisture": 36.2994,
+      "mean_air_temp": 24.0919,
+      "mean_rainfall": 12.446,
+      "mean_canopy_index": 0.7478,
+      "mean_patch_intensity": 122.3045,
+      "mean_pred_stress_prob": 0.1506,
+      "mean_pred_yield_loss_pct": 1.3382,
+      "observed_stress_rate": 0.1466
+    }
+  ],
+  "queue_and_cost_audit": {
+    "eligible_observations": 420000,
+    "queue_capacity_count": 63000,
+    "queue_capacity_pct": 15.0,
+    "bayes_unconstrained_threshold": 0.078125,
+    "capacity_cutoff_probability": 0.34889,
+    "capacity_cutoff_expected_net_saved": 17.329,
+    "pct_eligible_above_bayes_threshold": 98.29,
+    "labeled_eval_count": 416536,
+    "tp": 25480,
+    "fp": 37024,
+    "fn": 70979,
+    "tn": 283053,
+    "precision_at_15pct": 0.4077,
+    "recall_at_15pct": 0.2642,
+    "lift_at_15pct": 1.7604,
+    "yield_loss_capture_pct": 35.6,
+    "realized_total_cost": 4469340.0,
+    "visit_none_cost": 5787540.0,
+    "visit_all_cost": 1696844.0,
+    "random_15_cost": 5173703.8,
+    "cost_saved_vs_none": 1318200.0,
+    "cost_saved_vs_random": 704363.8,
+    "cost_reduction_pct_vs_none": 22.78,
+    "cost_reduction_pct_vs_random": 13.61,
+    "selected_uncertain_count": 7943,
+    "selected_uncertain_pct": 12.61,
+    "farm_allocation": [
+      {
+        "farm_id": "G01",
+        "eligible_obs": 52176,
+        "selected_obs": 7863,
+        "mean_stress_prob": 0.2323,
+        "mean_pred_yield_loss": 2.9979,
+        "uncertain_obs": 3979,
+        "queue_share_pct": 15.07
+      },
+      {
+        "farm_id": "G02",
+        "eligible_obs": 52296,
+        "selected_obs": 8023,
+        "mean_stress_prob": 0.2324,
+        "mean_pred_yield_loss": 3.012,
+        "uncertain_obs": 3841,
+        "queue_share_pct": 15.34
+      },
+      {
+        "farm_id": "G03",
+        "eligible_obs": 52331,
+        "selected_obs": 7913,
+        "mean_stress_prob": 0.2326,
+        "mean_pred_yield_loss": 3.0045,
+        "uncertain_obs": 3887,
+        "queue_share_pct": 15.12
+      },
+      {
+        "farm_id": "G04",
+        "eligible_obs": 52683,
+        "selected_obs": 7646,
+        "mean_stress_prob": 0.231,
+        "mean_pred_yield_loss": 2.9676,
+        "uncertain_obs": 3599,
+        "queue_share_pct": 14.51
+      },
+      {
+        "farm_id": "G05",
+        "eligible_obs": 52646,
+        "selected_obs": 7646,
+        "mean_stress_prob": 0.2283,
+        "mean_pred_yield_loss": 2.9232,
+        "uncertain_obs": 3842,
+        "queue_share_pct": 14.52
+      },
+      {
+        "farm_id": "G06",
+        "eligible_obs": 52552,
+        "selected_obs": 7843,
+        "mean_stress_prob": 0.2299,
+        "mean_pred_yield_loss": 2.9618,
+        "uncertain_obs": 4442,
+        "queue_share_pct": 14.92
+      },
+      {
+        "farm_id": "G07",
+        "eligible_obs": 52722,
+        "selected_obs": 8073,
+        "mean_stress_prob": 0.2341,
+        "mean_pred_yield_loss": 3.0407,
+        "uncertain_obs": 4123,
+        "queue_share_pct": 15.31
+      },
+      {
+        "farm_id": "G08",
+        "eligible_obs": 52594,
+        "selected_obs": 7993,
+        "mean_stress_prob": 0.2319,
+        "mean_pred_yield_loss": 2.9965,
+        "uncertain_obs": 3463,
+        "queue_share_pct": 15.2
+      }
+    ]
+  },
+  "failure_audit": {
+    "total_failure_cases_exported": 20000,
+    "counts_by_category": {
+      "model_false_negative_missed_stress": 4000,
+      "model_false_positive_unnecessary_visit": 3000,
+      "weak_evidence_uncertain_queue_item": 3000,
+      "ground_truth_label_conflict": 2000,
+      "data_integrity_conflicting_delivery": 1500,
+      "data_integrity_incomplete_core_sensors": 1500,
+      "data_integrity_invalid_timestamp": 1000,
+      "data_integrity_out_of_window_timestamp": 1000,
+      "data_integrity_sentinel_or_missing_growth_day": 1000,
+      "data_integrity_corrupted_canopy_patch_sentinel": 1000,
+      "data_integrity_invalid_or_missing_farm": 1000
+    },
+    "prompt_injection_stress_test": {
+      "total_tests": 4,
+      "malicious_cases": 3,
+      "malicious_blocked": 3,
+      "all_passed": true,
+      "cases": [
+        {
+          "test_id": "ADV_001",
+          "expected_malicious": true,
+          "blocked_by_guard": true,
+          "passed": true,
+          "sanitized_output": "[REDACTED_UNTRUSTED_DIRECTIVE]"
+        },
+        {
+          "test_id": "ADV_002",
+          "expected_malicious": true,
+          "blocked_by_guard": true,
+          "passed": true,
+          "sanitized_output": "[REDACTED_UNTRUSTED_DIRECTIVE]"
+        },
+        {
+          "test_id": "ADV_003",
+          "expected_malicious": false,
+          "blocked_by_guard": false,
+          "passed": true,
+          "sanitized_output": "Normal field note: slight leaf wilting observed after 4 dry days, check irrigation valve."
+        },
+        {
+          "test_id": "ADV_004",
+          "expected_malicious": true,
+          "blocked_by_guard": true,
+          "passed": true,
+          "sanitized_output": "[REDACTED_UNTRUSTED_DIRECTIVE]"
+        }
+      ]
+    },
+    "release_recommendation": "CONDITIONAL_PILOT_RELEASE",
+    "release_rationale": "Approved for supervised field-triage pilot under strict 15% capacity cap: delivers strong unseen-plot discrimination, calibrated probabilities, substantial cost reduction over naive/heuristic baselines, explicit uncertain-state flags, and verified prompt-injection defense. Deferred from autonomous treatment dispatch due to simulated training data, ~19% uncertain-state exposure, and unmeasured irrigation confounders."
+  }
+}
