@@ -1,4 +1,4 @@
-# UC04: Agricultural Crop Stress & Yield Risk --- Decision Support Product
+# UC04: Agricultural Crop Stress & Yield Risk 
 
 **Live Deployment:** [Open the Agricultural Crop Stress & Yield Risk
 Dashboard](https://uc04agricultureklu-path3team007-yzbwnvcrxresckaptt6aw8.streamlit.app/)
