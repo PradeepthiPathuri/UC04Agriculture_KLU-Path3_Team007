@@ -110,7 +110,6 @@ The dashboard includes all 7 integrated intelligence modules:
 | **Member 2** | Causal Feature & Multimodal Signal Engineer | `Code/02_feature_engineering.py`, strictly causal rolling/expanding plot trends, causal image-patch carry-forward (`18.6% -> 99.4%` coverage), prompt-injection note sanitizer |
 | **Member 3** | Lead ML Scientist (Risk, Yield & Clustering) | `Code/03_risk_model.py`, unseen-plot `GroupKFold` LightGBM+HGB ensemble, isotonic calibration, two-stage yield-loss hurdle model, 4-modality ablation, KMeans+PCA clustering (`Outputs/plot_groups.csv`) |
 | **Member 4** | Decision Science & Cost-Optimization Engineer | `Code/04_rank_and_select.py`, `Code/05_export_outputs.py`, exact 60/4/1 expected cost-saved ranking, strict 15% (`63,000`) queue verification, `Outputs/failure_cases.csv`, `UC04_Executive_Summary.xlsx` |
-| **Member 5** | Full-Stack Analytics & Reporting Architect | `Dashboard/app.py`, `Dashboard/utils.py` (Daily Farm Report, Weather Shock Simulator, Seasonal Intelligence, Farm Similarity, Early Warning Alerts), `Solution_Report.docx`, `README.md` |
 
 ---
 
@@ -121,5 +120,3 @@ The dashboard includes all 7 integrated intelligence modules:
 - **Visible Uncertainty:** `12.6%` of selected queue items (`7,943` records) carry an explicit `Uncertain / Weak Evidence` flag due to stale image patches, ensemble disagreement, or unstable plot grouping so managers never mistake uncertain rankings for high-certainty alerts.
 - **Prompt-Injection Immunity:** Untrusted directives hidden inside field notes are automatically redacted and cannot manipulate model scores or queue ranks.
 =======
-# UC04Agriculture_KLU-Path3_Team007
->>>>>>> da43059ddb7acdf79a3c6f8ba4abc876ea10369a
