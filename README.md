@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # UC04: Agricultural Crop Stress & Yield Risk — Decision Support Product
 
 **Calibo AI Academy | Manthan Hackathon – KLU & Path-3**  
