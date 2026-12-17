@@ -1,4 +1,3 @@
-
 # UC04: Agricultural Crop Stress & Yield Risk — Decision Support Product
 
 **Calibo AI Academy | Manthan Hackathon – KLU & Path-3**  
@@ -119,4 +118,3 @@ The dashboard includes all 7 integrated intelligence modules:
 - **No Disease Diagnosis or Treatment Prescriptions:** Every UI screen, report, and CSV summary restricts recommendations to field-team inspection triage.
 - **Visible Uncertainty:** `12.6%` of selected queue items (`7,943` records) carry an explicit `Uncertain / Weak Evidence` flag due to stale image patches, ensemble disagreement, or unstable plot grouping so managers never mistake uncertain rankings for high-certainty alerts.
 - **Prompt-Injection Immunity:** Untrusted directives hidden inside field notes are automatically redacted and cannot manipulate model scores or queue ranks.
-=======

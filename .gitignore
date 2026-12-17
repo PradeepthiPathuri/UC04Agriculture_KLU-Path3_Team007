@@ -1,3 +1,16 @@
-Outputs/cleaned_data.csv 
-Outputs/eligible_observations.csv 
-.venv/ 
+# Virtual environments & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Office temporary lock files
+~$*
+
+# Files exceeding GitHub's 100 MB limit (regenerated locally by Code/05_export_outputs.py)
+Outputs/cleaned_data.csv
+Outputs/eligible_observations.csv
+
+# Large intermediate pipeline caches not required at dashboard runtime
+Support/intermediate/ingested_500k.parquet
+Support/intermediate/features_eligible_420k.parquet
+Support/intermediate/scored_eligible_420k.parquet
